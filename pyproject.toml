@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "panel-argparse"
+dynamic = ["version"]
+requires-python = ">=3.11"
+authors = [
+    {name = "HoloViz developers", email = "developers@holoviz.org"},
+]
+maintainers = [
+    {name = "HoloViz developers", email = "developers@holoviz.org"},
+]
+description = "Create a Panel app from an argparse base CLI tool."
+readme = "README.md"
+license = {text = "BSD-3-Clause"}
+license-files = ["LICENSE"]
+keywords = ["panel", "argparse"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: BSD License",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = ["panel-material-ui", "markitdown[all]"]
+
+[dependency-groups]
+tests = [
+    "pytest",
+    "pytest-cov",
+]
+dev = [
+    "black",
+    "isort",
+    "pre-commit",
+    {include-group = "tests"},
+]
+
+[project.urls]
+Repository = "https://github.com/amaloney/panel-argparse"
+
+[tool.black]
+line-length = 120
+
+[tool.hatch.version]
+source = "vcs"
+raw-options = {version_scheme = "no-guess-dev"}
+
+[tool.hatch.build.hooks.vcs]
+version-file = "src/panel_argparse/_version.py"
+
+[tool.isort]
+profile = "black"
+line_length = 120
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
+
+[tool.pixi.dependencies]
+pip = ">=25.3,<26"
+python = ">=3.11,<3.15"
+panel-material-ui = ">=0.8.1,<0.9"
+
+[tool.pixi.pypi-dependencies]
+panel_argparse = {path = ".", editable = true}
+
+[tool.pixi.feature.tests.dependencies]
+pytest = ">=9.0.2,<10"
+pytest-cov = ">=7.0.0,<8"
+
+[tool.pixi.feature.dev.dependencies]
+black = ">=26.1.0,<27"
+isort = ">=7.0.0,<8"
+jupyterlab = ">=4.5.3,<5"
+pre-commit = ">=4.5.1,<5"
+
+[tool.pixi.environments]
+tests = {features = ["tests"], solve-group = "default"}
+dev = {features = ["dev", "tests"], solve-group = "default"}
